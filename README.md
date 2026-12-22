@@ -1,4 +1,4 @@
-# Project directory
+# Project Directory
 
 The page at [maxhayim.github.io](https://maxhayim.github.io/): a list of my projects, with links to their websites and code.
 
