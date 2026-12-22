@@ -19,7 +19,9 @@ ul{list-style:none;margin:0;padding:0}
 .live li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;padding:0 0 26px}
 .live li:last-child{padding-bottom:0}
 .live img{width:64px;height:64px;object-fit:contain}
-.live h3{font-size:1.35rem;line-height:1.25;margin:0 0 4px}
+.live h3,.live h4{font-size:1.35rem;line-height:1.25;margin:0 0 4px}
+.sub{font-size:1.1rem;line-height:1.35;margin:4px 0 16px}
+.live+.sub{margin-top:36px}
 .live p{margin:0 0 4px;max-width:60ch}
 .code{color:var(--mute);font-size:.95rem;display:inline-block;padding:3px 0}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:.95rem;padding:24px 0 48px}
