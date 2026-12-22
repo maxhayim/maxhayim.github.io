@@ -10,10 +10,12 @@
 <meta property="og:url" content="https://maxhayim.github.io/">
 <link rel="canonical" href="https://maxhayim.github.io/">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<script>try{const t=localStorage.getItem("directory-theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header>
+  <button id="theme" type="button" hidden>Dark mode</button>
   <h1>Project Directory</h1>
   <p>All projects hosted on <a href="https://github.com/maxhayim">GitHub</a>.</p>
 </header>
@@ -83,6 +85,23 @@
   </ul></section>
 </main>
 <footer>© <span id="year">2026</span> Max Hayim</footer>
-<script>document.getElementById("year").textContent=new Date().getFullYear()</script>
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+// Follows the system setting until the visitor picks a mode.
+const root = document.documentElement;
+const button = document.getElementById("theme");
+const system = matchMedia("(prefers-color-scheme: dark)");
+const isDark = () => (root.dataset.theme || (system.matches ? "dark" : "light")) === "dark";
+const label = () => { button.textContent = isDark() ? "Light mode" : "Dark mode"; };
+button.addEventListener("click", () => {
+  root.dataset.theme = isDark() ? "light" : "dark";
+  try { localStorage.setItem("directory-theme", root.dataset.theme); } catch {}
+  label();
+});
+system.addEventListener("change", label);
+label();
+button.hidden = false;
+</script>
 </body>
 </html>
